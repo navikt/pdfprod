@@ -1,0 +1,24 @@
+{
+  "spraakkode": "NB",
+  "foerstesidetype": "ETTERSENDELSE2",
+  "arkivtittel": "Arkivtittel fra json",
+  "overskriftstittel": "Førsteside i saken test",
+  "overskrift": "testoverskrift",
+  "strekkode2": "1234567890000016",
+  "netspostboks": "1400",
+  "bruker": {
+    "brukertype": "PERSON",
+    "brukerid": "01010112345"
+  },
+  "adresse": {
+    "adresselinje1": "Ola Nordmann",
+    "adresselinje2": "Eksempelgata 1",
+    "adresselinje3": "",
+    "postnummer": "0123",
+    "poststed": "Oslo"
+  },
+  "vedleggsliste": [
+    "Kvittering på usynlighetskappe",
+    "Dokumentasjon på behov for usynlighetskappe"
+  ]
+}

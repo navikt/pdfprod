@@ -38,8 +38,7 @@ Template changes are picked up automatically.
 
 With `./run_development.sh` running, open:
 
-- PDF: `http://0.0.0.0:8080/api/v1/genpdf/pdfgenrs-test/pdfgenrs-test`
-- HTML: `http://0.0.0.0:8080/api/v1/genhtml/pdfgenrs-test/pdfgenrs-test`
+`http://0.0.0.0:8080/api/v1/genpdf/tredjesidegenerator/foersteside`
 
 The container runs with `DEV_MODE=true`.
 
@@ -76,9 +75,8 @@ The test workflow reads the image reference from the Dockerfile automatically.
 > **Note:** 
 > Only work on device that is connected to Navs network, etc naisdevice
 
-- https://pdfgenrs-test.ansatt.dev.nav.no/api/v1/genpdf/pdfgenrs-test/pdfgenrs-test
-- https://pdfgenrs-test.ansatt.dev.nav.no/api/v1/genhtml/pdfgenrs-test/pdfgenrs-test
-- https://pdfgenrs-test.ansatt.dev.nav.no/api/v1/genpdf/nav-brev/brev
+- https://pdfgenrs-test.ansatt.dev.nav.no/api/v1/genpdf/tredjesidegenerator/foersteside
+- https://pdfgenrs-test.ansatt.dev.nav.no/api/v1/genhtml/tredjesidegenerator/foersteside
 
 ## Contact
 
