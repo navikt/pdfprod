@@ -1,6 +1,6 @@
-#import "/templates/tredjesidegenerator/tekstfraser.typ": tekstfraser
+#import "/templates/pdfprod/tekstfraser.typ": tekstfraser
 
-#let data = json("/data/tredjesidegenerator/foersteside.json")
+#let data = json("/data/pdfprod/foersteside.json")
 
 #let lang = data.at("spraakkode", default: "nb")
 #let tekst = tekstfraser.at(lang, default: tekstfraser.nb)
