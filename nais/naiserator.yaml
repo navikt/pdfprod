@@ -1,16 +1,16 @@
-apiVersion: "nais.io/v1alpha1"
-kind: "Application"
+kind: Application
+apiVersion: nais.io/v1alpha1
 metadata:
-  name: foerstesidegenerator-pdfgenrs
-  namespace: pdfgen
+  name: {{ APPNAVN }}
+  namespace: teamdokumenthandtering
   labels:
-    team: pdfgen
+    team: teamdokumenthandtering
 spec:
   image: {{ image }}
   port: 8080
   env:
     - name: DEV_MODE
-      value: "true"
+      value: "{{ DEV_MODE }}"
     - name: MAX_CONCURRENT_COMPILATIONS
       value: "4"
     - name: COMEMO_EVICTION_THRESHOLD
@@ -19,20 +19,22 @@ spec:
       value: "30"
     - name: SEMAPHORE_ACQUIRE_TIMEOUT_SECONDS
       value: "10"
-  replicas:
-    min: 1
-    max: 2
-    scalingStrategy:
-      cpu:
-        thresholdPercentage: 90
+    - name: OTEL_RESOURCE_ATTRIBUTES
+      value: "deployment.environment.name={{ ENVIRONMENT }}"
+  ingresses:
+    {{#each INGRESSES}}
+      - {{this}}
+    {{/each}}
   liveness:
     path: /internal/is_alive
+    port: 8080
     timeout: 1
     initialDelay: 5
     periodSeconds: 5
     failureThreshold: 5
   readiness:
     path: /internal/is_ready
+    port: 8080
     timeout: 1
     initialDelay: 5
     periodSeconds: 5
@@ -41,15 +43,12 @@ spec:
     enabled: true
     path: /internal/metrics
   leaderElection: false
-  observability:
-    logging:
-      destinations:
-        - id: loki
-    autoInstrumentation:
-      enabled: true
-      runtime: sdk
-  ingresses:
-    - "https://foerstesidegenerator-test.ansatt.dev.nav.no"
+  replicas:
+    min: {{ MIN_REPLICAS }}
+    max: {{ MAX_REPLICAS }}
+    scalingStrategy:
+      cpu:
+        thresholdPercentage: 90
   resources:
     limits:
       cpu: 1000m
@@ -57,3 +56,10 @@ spec:
     requests:
       cpu: 12m
       memory: 128Mi
+  observability:
+    logging:
+      destinations:
+        - id: loki
+    autoInstrumentation:
+      enabled: true
+      runtime: sdk

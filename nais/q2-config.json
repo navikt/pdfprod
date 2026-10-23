@@ -1,0 +1,10 @@
+{
+  "APPNAVN": "pdfprod-pdfgenrs",
+  "ENVIRONMENT": "q2",
+  "DEV_MODE": "true",
+  "MIN_REPLICAS": 1,
+  "MAX_REPLICAS": 2,
+  "INGRESSES": [
+    "https://pdfprod-test.ansatt.dev.nav.no"
+  ]
+}
