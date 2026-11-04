@@ -5,7 +5,11 @@ on:
       - main
 
 jobs:
+  test-pdf-generation:
+    uses: ./.github/workflows/test.yml
+
   build-push-deploy:
+    needs: test-pdf-generation
     permissions:
       packages: "write"
       contents: "read"

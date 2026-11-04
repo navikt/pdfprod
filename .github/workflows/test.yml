@@ -1,8 +1,9 @@
 name: Test PDF generation
 on:
+  workflow_call:
   push:
-    branches:
-      - '*'
+    branches-ignore:
+      - main
 
 jobs:
   test-pdf-generation:
