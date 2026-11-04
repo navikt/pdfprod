@@ -1,4 +1,4 @@
-FROM ghcr.io/navikt/pdfgenrs:1.0.48
+FROM ghcr.io/navikt/pdfgenrs:1.0.50
 
 COPY templates /app/templates
 COPY resources /app/resources
