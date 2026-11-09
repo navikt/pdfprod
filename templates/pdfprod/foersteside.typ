@@ -21,7 +21,6 @@
 #let spacing-under-h234 = 4.5pt
 #let spacing-body-to-h234 = 19.5pt
 #let spacing-before-signature = 24pt
-#let spacing-after-signature = 30pt
 
 #set document(title: data.at("overskriftstittel"))
 
@@ -133,6 +132,7 @@
   #enum(..tekst.steg_01)
 ]
 
+#v(1fr)
 #v(spacing-before-signature)
 
 // signaturboks -- parameterstyrt?
@@ -157,5 +157,3 @@
     ],
   )
 ]
-
-#v(spacing-after-signature)
