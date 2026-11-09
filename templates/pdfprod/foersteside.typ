@@ -16,14 +16,30 @@
 #let barcode_text = "*" + barcode_value + "*"  // start/stop-tegn for Code39
 #let new-barcode-text = "*NEW*"  // start/stop-tegn for Code39
 #let dagens-dato = datetime.today().display("[day].[month].[year]")
+// Spacing fra designspec (px) konvertert til pt (1px = 0.75pt)
+#let spacing-under-h1 = 19.5pt
+#let spacing-under-h234 = 4.5pt
+#let spacing-body-to-h234 = 19.5pt
+#let spacing-before-signature = 24pt
+#let spacing-after-signature = 30pt
 
 #set document(title: data.at("overskriftstittel"))
-#set text(font: ("Noto Sans Myanmar"), lang: typst_lang, size: 11pt)
+
+#set text(font: ("Source Sans 3", "Noto Sans Myanmar"), lang: typst_lang, size: 8.25pt, weight: "regular")
+#set par(leading: 3.75pt) // Brødtekst: 11px/16px konvertert til pt
+#show heading.where(level: 1): set text(size: 12pt, weight: "bold", tracking: 0.225pt)
+#show heading.where(level: 1): set par(leading: 3pt)
+#show heading.where(level: 2): set text(size: 9.75pt, weight: "bold", tracking: 0.1875pt)
+#show heading.where(level: 2): set par(leading: 2.25pt)
+#show heading.where(level: 3): set text(size: 9pt, weight: "bold", tracking: 0.15pt)
+#show heading.where(level: 3): set par(leading: 3pt)
+#show heading.where(level: 4): set text(size: 8.25pt, weight: "bold", tracking: 0.075pt)
+#show heading.where(level: 4): set par(leading: 3.75pt)
 #set page(
   paper: "a4",
-  margin: (top: 16.9mm, bottom: 19.6mm, left: 16.9mm, right: 16.9mm),
+  margin: (top: 22.6mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm), // 64/74 px på A4
   footer: context align(right)[
-    #text(size: 9pt)[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
+    #text(size: 6.75pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
   ],
 )
 #grid(
@@ -88,12 +104,14 @@
   #tekst.overskrift-tittel_01: #data.at("overskriftstittel", default: "")
 ] else [
   = #tekst.forsteside_overskrift_01
+  #v(spacing-under-h1)
 
   == #data.at("overskrift")
+  #v(spacing-under-h234)
 
   #if foerstesidetype != "LOESPOST" [
     #tekst.brukerveileding_01
-    #v(16pt)
+    #v(spacing-body-to-h234)
 
     #let vedleggsliste-komplett = if foerstesidetype != "ETTERSENDELSE" {
       (data.at("arkivtittel", default: ""),) + vedleggsliste
@@ -103,17 +121,19 @@
 
     #if vedleggsliste-komplett.len() > 0 [
       == #tekst.dokumenter-overskrift_01
+      #v(spacing-under-h234)
       #list(..vedleggsliste-komplett.map(dokument => [#dokument]))
     ]
   ]
 
-  #v(16pt)
+  #v(spacing-body-to-h234)
 
   == #tekst.slik-gjor-du_01
+  #v(spacing-under-h234)
   #enum(..tekst.steg_01)
 ]
 
-#v(1fr)
+#v(spacing-before-signature)
 
 // signaturboks -- parameterstyrt?
 #box(
@@ -137,3 +157,5 @@
     ],
   )
 ]
+
+#v(spacing-after-signature)
