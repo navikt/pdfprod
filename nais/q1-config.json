@@ -5,6 +5,6 @@
   "MIN_REPLICAS": 1,
   "MAX_REPLICAS": 2,
   "INGRESSES": [
-    "https://pdfprod-q1.ansatt.dev.nav.no"
+    "https://pdfprod-q1.intern.dev.nav.no"
   ]
 }
