@@ -10,6 +10,7 @@ jobs:
     uses: ./.github/workflows/test.yml
 
   build:
+    needs: test-pdf-generation
     permissions:
       contents: read
       packages: write
