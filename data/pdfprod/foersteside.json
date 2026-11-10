@@ -8,10 +8,10 @@
   "netspostboks": "1400",
   "bruker": {
     "brukertype": "PERSON",
-    "brukerid": "01010112345"
+    "brukerid": "11111111111"
   },
   "adresse": {
-    "adresselinje1": "Ola Nordmann",
+    "adresselinje1": "Mottaker Mottakersen",
     "adresselinje2": "Eksempelgata 1",
     "adresselinje3": "",
     "postnummer": "0123",
