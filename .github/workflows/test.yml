@@ -1,9 +1,6 @@
 name: Test PDF generation
 on:
   workflow_call:
-  push:
-    branches-ignore:
-      - main
 
 jobs:
   test-pdf-generation:
@@ -13,7 +10,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
       - name: Read pdfgenrs image from Dockerfile
         run: |
           PDFGENRS_IMAGE="$(awk '$1 == "FROM" { print $2; exit }' Dockerfile)"

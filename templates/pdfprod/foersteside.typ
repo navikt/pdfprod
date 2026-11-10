@@ -24,7 +24,7 @@
 
 #set document(title: data.at("overskriftstittel"))
 
-#set text(font: ("Source Sans 3", "Noto Sans Myanmar"), lang: typst_lang, size: 8.25pt, weight: "regular")
+#set text(font: ("Source Sans 3"), lang: typst_lang, size: 8.25pt, weight: "regular")
 #set par(leading: 3.75pt) // Brødtekst: 11px/16px konvertert til pt
 #show heading.where(level: 1): set text(size: 12pt, weight: "bold", tracking: 0.225pt)
 #show heading.where(level: 1): set par(leading: 3pt)
@@ -44,7 +44,7 @@
 #grid(
   columns: (auto, 1fr, auto),
   align: (left + horizon, center + horizon, right + horizon),
-  image("/resources/Nav_logo_digital_Red.svg", width:30mm, alt: "nav-logo"),
+  image("/resources/Nav_logo_digital_Red.svg", height: 16pt, alt: "nav-logo"),
   [
     #text(font: "New", size: 32pt, lang: "en")[#new-barcode-text]
   ],
@@ -52,6 +52,8 @@
     #text(font: "New", size: 32pt, lang: "en")[#barcode_text]
   ],
 )
+
+#v(16pt)
 
 #let address-block(person) = [
   #person.at("adresselinje1", default: "")
@@ -68,9 +70,6 @@
     #person.at("postnummer", default: "") #person.at("poststed", default: "")
   ]
 ]
-
-
-#v(16pt)
 
 #grid(
   columns: (1fr, 1fr),
@@ -135,7 +134,7 @@
 #v(1fr)
 #v(spacing-before-signature)
 
-// signaturboks -- parameterstyrt?
+// signaturboks
 #box(
   width: 100%,
   stroke: 0.5pt,

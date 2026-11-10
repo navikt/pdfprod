@@ -5,6 +5,6 @@
   "MIN_REPLICAS": 2,
   "MAX_REPLICAS": 4,
   "INGRESSES": [
-    "https://pdfprod.ansatt.nav.no"
+    "https://pdfprod.intern.nav.no"
   ]
 }
