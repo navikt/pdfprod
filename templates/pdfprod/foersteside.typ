@@ -24,7 +24,7 @@
 
 #set document(title: data.at("overskriftstittel"))
 
-#set text(font: ("Source Sans 3", "Noto Sans Myanmar"), lang: typst_lang, size: 8.25pt, weight: "regular")
+#set text(font: ("Source Sans 3"), lang: typst_lang, size: 8.25pt, weight: "regular")
 #set par(leading: 3.75pt) // Brødtekst: 11px/16px konvertert til pt
 #show heading.where(level: 1): set text(size: 12pt, weight: "bold", tracking: 0.225pt)
 #show heading.where(level: 1): set par(leading: 3pt)
