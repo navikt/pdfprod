@@ -1,7 +1,7 @@
 # Pdfprod
 
 
-Template repository for `pdfgenrs-test`, used to generate PDFs through the pdfgenrs API.
+Template repository for team dokumentløsninger, used to generate PDFs through the pdfgenrs API.
 
 
 ## Lokal testing
