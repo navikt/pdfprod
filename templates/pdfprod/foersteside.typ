@@ -13,7 +13,6 @@
 #let vedleggsliste = data.at("vedleggsliste", default: ())
 #let foerstesidetype = data.at("foerstesidetype", default: "")
 #let barcode_value = data.at("strekkode2", default: "")
-#let barcode_text = "*" + barcode_value + "*"  // start/stop-tegn for Code39
 #let new-barcode-text = "*NEW*"  // start/stop-tegn for Code39
 #let dagens-dato = datetime.today().display("[day].[month].[year]")
 // Spacing fra designspec (px) konvertert til pt (1px = 0.75pt)
@@ -49,7 +48,7 @@
     #text(font: "New", size: 32pt, lang: "en")[#new-barcode-text]
   ],
   [
-    #text(font: "New", size: 32pt, lang: "en")[#barcode_text]
+    #text(font: "New", size: 32pt, lang: "en")[#barcode_value]
   ],
 )
 
