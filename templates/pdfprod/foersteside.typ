@@ -43,12 +43,12 @@
 #grid(
   columns: (auto, 1fr, auto),
   align: (left + horizon, center + horizon, right + horizon),
-  image("/resources/Nav_logo_digital_Red.svg", height: 16pt, alt: "nav-logo"),
+  image("/resources/Nav_logo_digital_Red.svg", height: 14pt, alt: "nav-logo"),
   [
-    #text(font: "New", size: 32pt, lang: "en")[#new-barcode-text]
+    #text(font: "New", size: 42pt, lang: "en")[#new-barcode-text]
   ],
   [
-    #text(font: "New", size: 32pt, lang: "en")[#barcode_value]
+    #text(font: "New", size: 42pt, lang: "en")[#barcode_value]
   ],
 )
 
