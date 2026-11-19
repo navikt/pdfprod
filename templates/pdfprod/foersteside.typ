@@ -47,10 +47,10 @@
   align: (left + horizon, center + horizon, right + horizon),
   image("/resources/Nav_logo_digital_Red.svg", height: 14pt, alt: "nav-logo"),
   [
-    #move(dx: barcode-left-offset)[#text(font: "New", size: 42pt, lang: "en")[#new-barcode-text]]
+    #move(dx: barcode-left-offset)[#text(font: "New", size: 38pt, lang: "en")[#new-barcode-text]]
   ],
   [
-  #move(dx: barcode-right-offset)[#text(font: "New", size: 42pt, lang: "en")[#barcode_value]
+  #move(dx: barcode-right-offset)[#text(font: "New", size: 38pt, lang: "en")[#barcode_value]
   ]],
 )
 
