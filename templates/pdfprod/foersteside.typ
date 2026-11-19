@@ -14,6 +14,7 @@
 #let foerstesidetype = data.at("foerstesidetype", default: "")
 #let barcode_value = data.at("strekkode2", default: "")
 #let new-barcode-text = "*NEW*"  // start/stop-tegn for Code39
+#let barcode-right-offset = 10mm
 #let dagens-dato = datetime.today().display("[day].[month].[year]")
 // Spacing fra designspec (px) konvertert til pt (1px = 0.75pt)
 #let spacing-under-h1 = 19.5pt
@@ -48,7 +49,7 @@
     #text(font: "New", size: 42pt, lang: "en")[#new-barcode-text]
   ],
   [
-    #text(font: "New", size: 42pt, lang: "en")[#barcode_value]
+    #move(dx: barcode-right-offset) #text(font: "New", size: 42pt, lang: "en")[#barcode_value]
   ],
 )
 
