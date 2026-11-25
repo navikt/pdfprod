@@ -92,6 +92,10 @@
     ] else if brukertype == "ORGANISASJON" [
       ORGNR: #brukerid
     ]
+    #linebreak()
+    #linebreak()
+    #linebreak()
+    REF: #data.at("lopenummer")
   ],
 )
 
