@@ -37,7 +37,7 @@
 #show heading.where(level: 4): set par(leading: 5pt) // 11/16
 #set page(
   paper: "a4",
-  margin: (top: 22.6mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm), // 64/74 px på A4
+  margin: (top: 7.8mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm), // top justert opp med ca. én strekkodehøyde
   footer: context align(right)[
     #text(size: 9pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
   ],
