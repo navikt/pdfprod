@@ -37,7 +37,7 @@
 #show heading.where(level: 4): set par(leading: 5pt) // 11/16
 #set page(
   paper: "a4",
-  margin: (top: 7.8mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm), // top justert opp med ca. én strekkodehøyde
+  margin: (top: 12.7mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm),
   footer: context align(right)[
     #text(size: 9pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
   ],
@@ -76,7 +76,8 @@
   columns: (2fr, 1fr),
   align: (left, top),
   [
-    #tekst.mottaker_01:
+    #text(size: 9pt)[#tekst.mottaker_01:]
+    #linebreak()
     #linebreak()
     #address-block(recipient)
     #if data.at("netspostboks", default: "") != "" [
@@ -85,7 +86,8 @@
     ]
   ],
   [
-    #tekst.gjelder_01:
+    #text(size: 9pt)[#tekst.gjelder_01]
+    #linebreak()
     #linebreak()
     #if brukertype == "PERSON" [
       FNR: #brukerid
