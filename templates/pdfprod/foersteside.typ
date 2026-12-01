@@ -14,6 +14,8 @@
 #let foerstesidetype = data.at("foerstesidetype", default: "")
 #let barcode_value = data.at("strekkode2", default: "")
 #let new-barcode-text = "*NEW*"  // start/stop-tegn for Code39
+#let barcode-right-offset = 12mm
+#let barcode-left-offset = 4mm
 #let dagens-dato = datetime.today().display("[day].[month].[year]")
 // Spacing fra designspec (px) konvertert til pt (1px = 0.75pt)
 #let spacing-under-h1 = 19.5pt
@@ -23,33 +25,33 @@
 
 #set document(title: data.at("overskriftstittel"))
 
-#set text(font: ("Source Sans 3"), lang: typst_lang, size: 8.25pt, weight: "regular")
-#set par(leading: 3.75pt) // Brødtekst: 11px/16px konvertert til pt
-#show heading.where(level: 1): set text(size: 12pt, weight: "bold", tracking: 0.225pt)
-#show heading.where(level: 1): set par(leading: 3pt)
-#show heading.where(level: 2): set text(size: 9.75pt, weight: "bold", tracking: 0.1875pt)
-#show heading.where(level: 2): set par(leading: 2.25pt)
-#show heading.where(level: 3): set text(size: 9pt, weight: "bold", tracking: 0.15pt)
-#show heading.where(level: 3): set par(leading: 3pt)
-#show heading.where(level: 4): set text(size: 8.25pt, weight: "bold", tracking: 0.075pt)
-#show heading.where(level: 4): set par(leading: 3.75pt)
+#set text(font: ("Source Sans 3"), lang: typst_lang, size: 11pt, weight: "regular")
+#set par(leading: 5pt) // Brødtekst: 11/16
+#show heading.where(level: 1): set text(size: 16pt, weight: "bold", tracking: 0.3pt)
+#show heading.where(level: 1): set par(leading: 4pt) // 16/20
+#show heading.where(level: 2): set text(size: 13pt, weight: "bold", tracking: 0.25pt)
+#show heading.where(level: 2): set par(leading: 3pt) // 13/16
+#show heading.where(level: 3): set text(size: 12pt, weight: "bold", tracking: 0.2pt)
+#show heading.where(level: 3): set par(leading: 4pt) // 12/16
+#show heading.where(level: 4): set text(size: 11pt, weight: "bold", tracking: 0.1pt)
+#show heading.where(level: 4): set par(leading: 5pt) // 11/16
 #set page(
   paper: "a4",
-  margin: (top: 22.6mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm), // 64/74 px på A4
+  margin: (top: 12.7mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm),
   footer: context align(right)[
-    #text(size: 6.75pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
+    #text(size: 9pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
   ],
 )
 #grid(
   columns: (auto, 1fr, auto),
   align: (left + horizon, center + horizon, right + horizon),
-  image("/resources/Nav_logo_digital_Red.svg", height: 14pt, alt: "nav-logo"),
+  image("/resources/NAVLogoRed.png", height: 24pt, alt: "nav-logo"),
   [
-    #text(font: "New", size: 42pt, lang: "en")[#new-barcode-text]
+    #move(dx: barcode-left-offset)[#text(font: "New", size: 42pt, lang: "en")[#new-barcode-text]]
   ],
   [
-    #text(font: "New", size: 42pt, lang: "en")[#barcode_value]
-  ],
+  #move(dx: barcode-right-offset)[#text(font: "New", size: 42pt, lang: "en")[#barcode_value]
+  ]],
 )
 
 #v(16pt)
@@ -71,10 +73,11 @@
 ]
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (2fr, 1fr),
   align: (left, top),
   [
-    #tekst.mottaker_01:
+    #text(size: 9pt)[#tekst.mottaker_01:]
+    #linebreak()
     #linebreak()
     #address-block(recipient)
     #if data.at("netspostboks", default: "") != "" [
@@ -83,13 +86,18 @@
     ]
   ],
   [
-    #tekst.gjelder_01:
+    #text(size: 9pt)[#tekst.gjelder_01:]
+    #linebreak()
     #linebreak()
     #if brukertype == "PERSON" [
       FNR: #brukerid
     ] else if brukertype == "ORGANISASJON" [
       ORGNR: #brukerid
     ]
+    #linebreak()
+    #linebreak()
+    #linebreak()
+    REF: #data.at("lopenummer")
   ],
 )
 

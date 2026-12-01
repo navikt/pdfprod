@@ -4,7 +4,8 @@
   "arkivtittel": "Arkivtittel fra json",
   "overskriftstittel": "Førsteside i saken test",
   "overskrift": "testoverskrift",
-  "strekkode2": "*201901020000101400L*",
+  "lopenummer": "20261118052459",
+  "strekkode2": "*2026111805245914008*",
   "netspostboks": "1400",
   "bruker": {
     "brukertype": "PERSON",
