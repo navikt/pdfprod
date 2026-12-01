@@ -86,7 +86,7 @@
     ]
   ],
   [
-    #text(size: 9pt)[#tekst.gjelder_01]
+    #text(size: 9pt)[#tekst.gjelder_01:]
     #linebreak()
     #linebreak()
     #if brukertype == "PERSON" [
