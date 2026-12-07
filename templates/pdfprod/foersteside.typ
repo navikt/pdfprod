@@ -70,6 +70,8 @@
     #linebreak()
     #person.at("postnummer", default: "") #person.at("poststed", default: "")
   ]
+  #linebreak()
+  Norge / Norway
 ]
 
 #grid(
@@ -80,10 +82,6 @@
     #linebreak()
     #linebreak()
     #address-block(recipient)
-    #if data.at("netspostboks", default: "") != "" [
-      #linebreak()
-      #data.at("netspostboks")
-    ]
   ],
   [
     #text(size: 9pt)[#tekst.gjelder_01:]
@@ -104,7 +102,7 @@
 #v(32pt)
 
 #if foerstesidetype == "NAV_INTERN" [
-  #tekst.arkivtittel_01: #data.at("arkivtittel", default: "")
+  #data.at("arkivtittel", default: "")
   #linebreak()
   #tekst.overskrift-tittel_01: #data.at("overskriftstittel", default: "")
 ] else [
