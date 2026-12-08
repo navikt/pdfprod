@@ -1,12 +1,13 @@
 {
   "spraakkode": "NB",
-  "foerstesidetype": "NAV_INTERN",
+  "foerstesidetype": "NAV_INTERN2",
   "arkivtittel": "Arkivtittel fra json2",
   "overskriftstittel": "Førsteside i saken test",
   "overskrift": "testoverskrift",
   "lopenummer": "20261118052459",
   "strekkode2": "*2026111805245914008*",
   "netspostboks": "1402",
+  "ukjentBrukerPersoninfo": "noe informasjon som kan identifisere en uidentifisert bruker.",
   "bruker": {
     "brukertype": "PERSON",
     "brukerid": "11111111111"

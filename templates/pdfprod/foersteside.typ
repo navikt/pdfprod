@@ -11,6 +11,7 @@
 #let brukertype = bruker.at("brukertype", default: "")
 #let brukerid = bruker.at("brukerid", default: "")
 #let vedleggsliste = data.at("vedleggsliste", default: ())
+#let ukjent-bruker-personinfo = data.at("ukjentBrukerPersoninfo", default: "")
 #let foerstesidetype = data.at("foerstesidetype", default: "")
 #let barcode_value = data.at("strekkode2", default: "")
 #let new-barcode-text = "*NEW*"  // start/stop-tegn for Code39
@@ -107,7 +108,6 @@
   #tekst.overskrift-tittel_01: #data.at("overskriftstittel", default: "")
 ] else [
   = #tekst.forsteside_overskrift_01
-  #v(spacing-under-h1)
 
   == #data.at("overskrift")
   #v(spacing-under-h234)
@@ -136,28 +136,35 @@
   #enum(..tekst.steg_01)
 ]
 
-#v(1fr)
-#v(spacing-before-signature)
+#if foerstesidetype != "NAV_INTERN" [
+  #v(1fr)
 
-// signaturboks
-#box(
-  width: 100%,
-  stroke: 0.5pt,
-  inset: 12pt,
-)[
-  #grid(
-    columns: (1fr, 1fr),
-    align: (left, left),
-    [
-      #linebreak()
-      #dagens-dato
-      #linebreak()
-      #tekst.dato_01
-    ],
-    [
-      #linebreak()
-      #line(length: 100%, stroke: (dash: "dotted"))
-      #tekst.underskrift_01
-    ],
-  )
+  #if ukjent-bruker-personinfo != "" [
+    #ukjent-bruker-personinfo
+  ]
+
+  #v(spacing-before-signature)
+
+  // signaturboks
+  #box(
+    width: 100%,
+    stroke: 0.5pt,
+    inset: 12pt,
+  )[
+    #grid(
+      columns: (1fr, 1fr),
+      align: (left, left),
+      [
+        #linebreak()
+        #dagens-dato
+        #linebreak()
+        #tekst.dato_01
+      ],
+      [
+        #linebreak()
+        #line(length: 100%, stroke: (dash: "dotted"))
+        #tekst.underskrift_01
+      ],
+    )
+  ]
 ]
