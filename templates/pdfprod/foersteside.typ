@@ -40,7 +40,9 @@
   paper: "a4",
   margin: (top: 12.7mm, bottom: 26.1mm, left: 22.6mm, right: 22.6mm),
   footer: context align(right)[
+  #if foerstesidetype != "NAV_INTERN" [
     #text(size: 9pt, weight: "regular")[#(tekst.sidenummerering_01)(counter(page).display(), counter(page).final().at(0))]
+    ]
   ],
 )
 #grid(
