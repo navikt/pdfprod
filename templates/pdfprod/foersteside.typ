@@ -105,7 +105,7 @@
 #if foerstesidetype == "NAV_INTERN" [
   #data.at("arkivtittel", default: "")
   #linebreak()
-  #tekst.overskrift-tittel_01: #data.at("overskriftstittel", default: "")
+  #data.at("overskriftstittel", default: "")
 ] else [
   = #tekst.forsteside_overskrift_01
 
