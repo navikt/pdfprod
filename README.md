@@ -1,7 +1,7 @@
 # Pdfprod
 
 
-Template repository for team dokumentløsninger, used to generate PDFs through the pdfgenrs API.
+Dokumentmaler for team dokumentløsninger. Brukes for generering av PDFer til førstesidegenerator med pdfgenrs. 
 
 
 ## Lokal testing
